@@ -35,3 +35,17 @@ ul{margin:0;padding-left:20px}li{margin:6px 0}.check{background:#fbeccb;border-r
 /* Sticker look: a big themed picture with a white die-cut edge instead of a circle */
 .pin,.pin.on,.dot{background:none;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 3px #0006)}
 .pin{width:48px;height:48px;font-size:38px;transition:font-size .15s}.pin.on{width:60px;height:60px;font-size:50px}.dot{width:44px;height:44px;font-size:30px}
+#city{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--card);box-shadow:0 1px 6px #0003}
+#city button{min-height:40px;padding:0 14px;border-radius:12px;font-weight:600}#city [aria-pressed=true]{background:var(--ink);color:#fff}
+#status{top:calc(68px + env(safe-area-inset-top,0px))}@media(min-width:800px){#city{left:412px}}
+.mine{display:inline-block;background:var(--bg);border-radius:8px;padding:2px 8px;font-size:14px;margin-bottom:8px}
+.chain{border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px}.chain small{display:block;color:var(--dim);font-size:14px}.chain .btn{min-height:44px}
+.when{font-weight:600;margin:8px 0 0}.now{background:var(--bg);border-radius:14px;padding:10px 14px;margin-top:8px}.now span,.now small{display:block}.now small{color:var(--dim);font-size:14px}
+:root{--event:#b8375f}
+#grip{height:36px;touch-action:none}
+@media(min-width:800px){#grip{display:none}}
+#map{--s:37px}.pin{width:var(--s);height:var(--s);font-size:calc(var(--s)*.8);filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(0 1px 2px #0006)}
+.pin.on{width:calc(var(--s) + 14px);height:calc(var(--s) + 14px);font-size:calc(var(--s)*.8 + 11px)}.mk::before{content:"";position:absolute;inset:-5px}.mk.named .lbl{display:block}
+:root{--spa:#1f8a8a}
+:root{--own:#1f2a2a}[data-own]{margin:14px 0}
+@media(max-width:400px){#city button{padding:0 10px;font-size:14px}}
