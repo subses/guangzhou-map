@@ -22,12 +22,13 @@ let own = []; const KEYS = ['name', 'zh', 'when', 'address', 'about', 'metro', '
 const readOwn = t => JSON.parse(t).filter(h => CITIES[h.city]).map((h, i) => ({ ...Object.fromEntries(KEYS.map(k => [k, h[k] && String(h[k])])), city: h.city, lng: +h.lng || undefined, lat: +h.lat || undefined, approx: !!h.approx, id: 'own-' + i, cat: 'own', tips: (h.tips || []).map(String),
   phrases: [{ label: 'Таксисту', zh: `请送我们去${h.zh}，地址：${h.address}。`, ru: 'Отвезите нас, пожалуйста, в наш отель.' }, { label: 'Заселиться', zh: '你好，我们有预订，这是我们的护照。', ru: 'Здравствуйте, у нас бронь, вот наши паспорта.' }, { label: 'Оставить чемоданы', zh: '你好，可以把行李寄存在这里吗？', ru: 'Можно оставить здесь багаж?' }] }));
 try { own = readOwn(localStorage.own || '[]'); } catch {}
-function addOwn(t) {
-  try { const c = String(t).trim().split('#own=').pop().replace(/-/g, '+').replace(/_/g, '/'), j = new TextDecoder().decode(Uint8Array.from(atob(c), x => x.charCodeAt(0)));
-    own = readOwn(j); if (!own.length) throw Error('empty'); localStorage.own = j; toast('Отели добавлены в этот телефон'); return true; }
+async function addOwn(t) {
+  try { const code = String(t).trim().split('#own=').pop(), z = code[0] === '~', b = Uint8Array.from(atob(code.slice(z).replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0));
+    const j = await new Response(z ? new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw')) : b).text();
+    own = readOwn(j); if (!own.length) throw Error('empty'); localStorage.own = j; localStorage.ownCode = code; toast('Отели добавлены в этот телефон'); return true; }
   catch (e) { console.error(e); toast('Код не подошёл, скопируй его целиком'); return false; }
 }
-if (location.hash.startsWith('#own=')) { addOwn(location.hash); history.replaceState(null, '', location.pathname); }
+if (location.hash.startsWith('#own=')) { await addOwn(location.hash); history.replaceState(null, '', location.pathname); }
 const dist = p => { if (!me || !p.lng) return null; const r = Math.PI / 180, a = Math.sin((p.lat - me[1]) * r / 2) ** 2 + Math.cos(me[1] * r) * Math.cos(p.lat * r) * Math.sin((p.lng - me[0]) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(a)); };
 const km = d => d == null ? '' : d < 1 ? Math.round(d * 1000) + ' м' : d.toFixed(1) + ' км';
 const size = s => { $('#sheet').className = s; };
@@ -50,7 +51,7 @@ function card(id, fly = true) {
   ${p.address ? `<h2>Адрес</h2><div class="addr" lang="zh-CN">${esc(p.address)}</div>` : ''}
   <div class="acts">${p.address ? `<button class="btn main" data-copy="${esc(p.address)}">Скопировать адрес</button><a class="btn" href="${esc(amap(p.search || p.zh))}" target="_blank" rel="noopener">Открыть в Amap</a>` : ''}${p.trip ? `<a class="btn" href="${esc(p.trip)}" target="_blank" rel="noopener">Trip.com</a>` : ''}
   <button class="btn" data-mark="want" aria-pressed="${marks[id] === 'want'}">Хочу</button><button class="btn" data-mark="been" aria-pressed="${marks[id] === 'been'}">Были</button></div>
-  ${p.approx ? '<small>Точка на карте примерная, маршрут строй в Amap.</small>' : ''}
+  ${p.cat === 'own' && localStorage.ownCode ? `<button class="btn" data-copy="${esc(localStorage.ownCode)}">Скопировать код отелей</button><br>` : ''}${p.approx ? '<small>Точка на карте примерная, маршрут строй в Amap.</small>' : ''}
   ${p.phrases?.length ? `<h2>Показать на экране</h2>${p.phrases.map((q, i) => `<button class="ph" data-ph="${i}"><b>${esc(q.label)}</b><span>${esc(q.ru)}</span></button>`).join('')}` : ''}
   ${p.metro || p.hours || p.price || p.buy ? '<h2>Как и когда</h2>' : ''}<dl>${f('Как доехать', p.metro)}${f('Часы', p.hours)}${f('Цена', p.price)}${f('Где купить', p.buy)}</dl>
   ${p.tips?.length ? `<h2>Советы</h2><ul>${p.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
@@ -71,7 +72,7 @@ function names() {
 function paint() { for (const id in pins) { pins[id].firstChild.classList.toggle('on', id === open); const p = places.find(x => x.id === id); pins[id].hidden = !!(cat && p?.cat !== cat); } names(); }
 $('#body').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, p = places.find(x => x.id === open);
-  if ('own' in d) { const t = prompt('Вставь код с отелями'); if (t && addOwn(t)) setPlaces({ places }); } else if ('cat' in d) { cat = d.cat; list(); } else if (d.id) card(d.id); else if ('back' in d) { size(''); list(); } else if (d.copy) copy(d.copy);
+  if ('own' in d) { const t = prompt('Вставь код с отелями'); if (t) addOwn(t).then(ok => ok && setPlaces({ places })); } else if ('cat' in d) { cat = d.cat; list(); } else if (d.id) card(d.id); else if ('back' in d) { size(''); list(); } else if (d.copy) copy(d.copy);
   else if (d.mark) { marks[open] = marks[open] === d.mark ? undefined : d.mark; try { localStorage.marks = JSON.stringify(marks); } catch {} b.parentNode.querySelectorAll('[data-mark]').forEach(x => x.setAttribute('aria-pressed', marks[open] === x.dataset.mark)); }
   else if (d.ph) { const q = p.phrases[d.ph]; $('#showzh').textContent = q.zh; $('#showru').textContent = q.ru; $('#show').hidden = false; $('#showx').focus(); }
 };
