@@ -94,5 +94,5 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.onmessage = e => { if (e.data?.places) { setPlaces(e.data.places); toast('Места обновлены'); } };
   try { await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready; swOk = true; } catch (e) { console.error(e); }
 }
-try { await loadPack(); makeMap(); setPlaces(j); navigator.storage?.persist?.(); status(swOk ? 'Готово, работает без интернета' : 'Карта загружена'); setTimeout(() => status(''), 5000); }
+try { await loadPack(); makeMap(); setPlaces(j); navigator.storage?.persist?.(); if (swOk) { status('Готово, работает без интернета'); setTimeout(() => status(''), 5000); } else status('Офлайн не сохранился. Закрой и открой ещё раз с интернетом'); }
 catch (e) { console.error(e); status('Карта не загрузилась, список работает. Открой снова с интернетом'); }

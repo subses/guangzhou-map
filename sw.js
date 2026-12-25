@@ -1,4 +1,4 @@
-const V = 'app-2a1946d7', FILES = ['./', 'index.html', 'app.css', 'app.js', 'places.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'lib/maplibre-gl.css', 'lib/maplibre-gl.mjs', 'lib/maplibre-gl-worker.mjs', 'lib/basemaps.js'];
+const V = 'app-ee4a26a0', FILES = ['./', 'index.html', 'app.css', 'app.js', 'places.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'lib/maplibre-gl.css', 'lib/maplibre-gl.mjs', 'lib/maplibre-gl-worker.mjs', 'lib/basemaps.js'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('app-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 // Saved copy first, so a slow or blocked network never delays opening. New places are picked up in the background.
