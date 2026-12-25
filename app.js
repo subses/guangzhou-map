@@ -1,7 +1,7 @@
 import * as ml from './lib/maplibre-gl.mjs';
 import { layers, namedFlavor } from './lib/basemaps.js';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const CATS = { shop: ['Покупки', '购'], food: ['Еда', '食'], museum: ['Музеи', '馆'], view: ['Виды', '景'] };
+const CATS = { shop: ['Покупки', '🛍️'], food: ['Еда', '🍜'], museum: ['Музеи', '🏛️'], view: ['Виды', '🌆'] };
 let places = [], cat = '', open = null, me = null, map = null, pins = {};
 let marks = {}; try { marks = JSON.parse(localStorage.marks || '{}'); } catch {}
 const status = t => { $('#status').textContent = t; };
@@ -18,8 +18,8 @@ function list() {
   open = null; paint();
   const used = Object.keys(CATS).filter(c => places.some(p => p.cat === c));
   const ps = places.filter(p => !cat || p.cat === cat).sort((a, b) => (dist(a) ?? 0) - (dist(b) ?? 0));
-  $('#body').innerHTML = `<div class="chips"><button data-cat="" aria-pressed="${!cat}">Все</button>${used.map(c => `<button data-cat="${c}" aria-pressed="${cat === c}">${CATS[c][0]}</button>`).join('')}</div>` +
-    ps.map(p => `<button class="row" data-id="${esc(p.id)}" style="--c:var(--${p.cat})"><span class="dot">${CATS[p.cat][1]}</span><span><b>${esc(p.name)}</b><small>${marks[p.id] === 'been' ? 'Были' : marks[p.id] === 'want' ? 'Хочу' : esc(p.zh)}</small></span><em>${km(dist(p))}</em></button>`).join('');
+  $('#body').innerHTML = `<div class="chips"><button data-cat="" aria-pressed="${!cat}">Все</button>${used.map(c => `<button data-cat="${c}" aria-pressed="${cat === c}">${CATS[c][1]} ${CATS[c][0]}</button>`).join('')}</div>` +
+    ps.map(p => `<button class="row" data-id="${esc(p.id)}" style="--c:var(--${p.cat})"><span class="dot">${esc(p.emoji || CATS[p.cat][1])}</span><span><b>${esc(p.name)}</b><small>${marks[p.id] === 'been' ? 'Были' : marks[p.id] === 'want' ? 'Хочу' : esc(p.zh)}</small></span><em>${km(dist(p))}</em></button>`).join('');
 }
 function card(id, fly = true) {
   const p = places.find(x => x.id === id); if (!p) return list();
@@ -27,7 +27,7 @@ function card(id, fly = true) {
   if (fly && map) map.easeTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 14), padding: innerWidth < 800 ? { bottom: innerHeight * .32 } : {} });
   const amap = `https://uri.amap.com/search?keyword=${encodeURIComponent(p.search || p.zh)}&city=440100&callnative=1`;
   const f = (t, v) => v ? `<dt>${t}</dt><dd>${esc(v)}</dd>` : '';
-  $('#body').innerHTML = `<button class="back" data-back>‹ Все места</button><h1>${esc(p.name)}</h1><p class="zh" lang="zh-CN">${esc(p.zh)}</p><div>${esc(p.about)}</div>
+  $('#body').innerHTML = `<button class="back" data-back>‹ Все места</button><h1>${esc(p.emoji || CATS[p.cat][1])} ${esc(p.name)}</h1><p class="zh" lang="zh-CN">${esc(p.zh)}</p><div>${esc(p.about)}</div>
   <h2>Адрес</h2><div class="addr" lang="zh-CN">${esc(p.address)}</div>
   <div class="acts"><button class="btn main" data-copy="${esc(p.address)}">Скопировать адрес</button><a class="btn" href="${esc(amap)}" target="_blank" rel="noopener">Открыть в Amap</a>
   <button class="btn" data-mark="want" aria-pressed="${marks[id] === 'want'}">Хочу</button><button class="btn" data-mark="been" aria-pressed="${marks[id] === 'been'}">Были</button></div>
@@ -61,7 +61,7 @@ $('#locate').onclick = () => {
 };
 function setPlaces(j) {
   places = j.places; for (const id in pins) { pins[id].marker.remove(); delete pins[id]; }
-  if (map) for (const p of places) { const e = document.createElement('div'); e.innerHTML = `<div class="pin" style="--c:var(--${p.cat})">${CATS[p.cat][1]}</div>`; e.setAttribute('role', 'button'); e.setAttribute('aria-label', p.name); e.onclick = v => { v.stopPropagation(); card(p.id); }; pins[p.id] = e; e.marker = new ml.Marker({ element: e, anchor: 'bottom' }).setLngLat([p.lng, p.lat]).addTo(map); }
+  if (map) for (const p of places) { const e = document.createElement('div'); e.innerHTML = `<div class="pin" style="--c:var(--${p.cat})">${esc(p.emoji || CATS[p.cat][1])}</div><span class="lbl">${esc(p.name)}</span>`; e.className = 'mk'; e.setAttribute('role', 'button'); e.setAttribute('aria-label', p.name); e.onclick = v => { v.stopPropagation(); card(p.id); }; pins[p.id] = e; e.marker = new ml.Marker({ element: e, anchor: 'bottom' }).setLngLat([p.lng, p.lat]).addTo(map); }
   open ? card(open, false) : list();
 }
 // The map file is one blob: [index length][index][gzipped tiles]
@@ -86,7 +86,7 @@ function makeMap() {
   map = new ml.Map({ container: 'map', attributionControl: { compact: true }, center: [113.29, 23.19], zoom: 9.6, minZoom: 8, maxZoom: 18, dragRotate: false, pitchWithRotate: false,
     maxBounds: [[112.8, 22.75], [113.85, 23.62]],
     style: { version: 8, sources: { gz: { type: 'vector', tiles: ['pack://{z}/{x}/{y}'], minzoom: 0, maxzoom: 14, attribution: '© OpenStreetMap, Protomaps' } }, layers: ls } });
-  map.touchZoomRotate.disableRotation(); map.on('error', e => console.error(e.error?.message || e)); self.__map = map;
+  map.touchZoomRotate.disableRotation(); const near = () => $('#map').classList.toggle('near', map.getZoom() >= 11.5); map.on('zoom', near); near(); map.on('error', e => console.error(e.error?.message || e)); self.__map = map;
 }
 const j = await (await fetch('places.json')).json(); setPlaces(j);
 let swOk = false;

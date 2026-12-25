@@ -3,6 +3,7 @@
   "places": [
     {
       "id": "jd-mall",
+      "emoji": "💻",
       "cat": "shop",
       "name": "JD MALL",
       "zh": "广州京东MALL",
@@ -32,6 +33,7 @@
     },
     {
       "id": "xuelei",
+      "emoji": "🌸",
       "cat": "museum",
       "name": "Музей ароматов Xuelei",
       "zh": "雪蕾香氛博物馆",
