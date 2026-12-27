@@ -11,7 +11,11 @@
 <div id="city" role="group" aria-label="Город"></div>
 <div id="status" role="status"></div>
 <button id="locate" aria-label="Где я"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+<button id="money" aria-label="Конвертер валют">¥→₽</button>
 <main id="sheet"><button id="grip" aria-label="Развернуть или свернуть"><i></i></button><div id="body"></div></main>
 <div id="show" role="dialog" aria-modal="true" aria-label="Показать на экране" hidden><button id="showx">Закрыть</button><p id="showzh" lang="zh-CN"></p><p id="showru"></p><button id="showc">Скопировать</button></div>
+<div id="conv" role="dialog" aria-modal="true" aria-label="Конвертер валют" hidden><div class="box"><header><b>Конвертер</b><button id="convx">Закрыть</button></header>
+<label><span>Юани, ¥</span><input id="c-cny" inputmode="decimal" autocomplete="off"></label><label><span>Рубли, ₽</span><input id="c-rub" inputmode="decimal" autocomplete="off"></label><label><span>Доллары, $</span><input id="c-usd" inputmode="decimal" autocomplete="off"></label>
+<details><summary>Поменять курс</summary><label><span>1 ¥ в рублях</span><input id="r-rub" inputmode="decimal" autocomplete="off"></label><label><span>1 $ в юанях</span><input id="r-usd" inputmode="decimal" autocomplete="off"></label><button id="r-reset" class="btn">Вернуть курс от 25 декабря</button></details><small>Примерно: карта или обменник возьмут чуть больше.</small></div></div>
 <div id="toast" role="status"></div>
 <script type="module" src="app.js"></script></body></html>

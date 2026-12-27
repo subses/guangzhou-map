@@ -17,6 +17,11 @@ async function copy(t) {
   catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
   toast('Скопировано');
 }
+// Rough prices in rubles and dollars. The rate is the central bank's of 25 December 2026 and can be changed in the converter.
+const RATE = { rub: 12.3, usd: 6.7 }; let rate = { ...RATE }; try { const v = JSON.parse(localStorage.rate || '{}'); for (const k in RATE) if (v[k] > 0) rate[k] = +v[k]; } catch {}
+const nice = n => { const q = n < 1000 ? 10 : n < 5000 ? 50 : 100; return (Math.round(n / q) * q || Math.round(n)).toLocaleString('ru-RU'); };
+const usd = n => (n < 10 ? Math.round(n * 10) / 10 : Math.round(n)).toLocaleString('ru-RU');
+const money = t => esc(t).replace(/(\d+)(?:–(\d+))? ¥/g, (m, a, b) => { const f = (g, k) => g(k(+a)) + (b ? '–' + g(k(+b)) : ''); return `${m} <span class="cv">(≈ ${f(nice, x => x * rate.rub)} ₽, ${f(usd, x => x / rate.usd)} $)</span>`; });
 // Private places (hotels) live only in this phone: they come from a link after # or a pasted code, and never from the site.
 let own = []; const KEYS = ['name', 'zh', 'when', 'address', 'about', 'metro', 'hours', 'price'];
 const readOwn = t => JSON.parse(t).filter(h => CITIES[h.city]).map((h, i) => ({ ...Object.fromEntries(KEYS.map(k => [k, h[k] && String(h[k])])), city: h.city, lng: +h.lng || undefined, lat: +h.lat || undefined, approx: !!h.approx, id: 'own-' + i, cat: 'own', tips: (h.tips || []).map(String),
@@ -44,17 +49,17 @@ function card(id, fly = true) {
   open = id; paint(); size('mid');
   if (fly && map && p.lng) map.easeTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 14), padding: innerWidth < 800 ? { bottom: innerHeight * .32 } : {} });
   const amap = q => `https://uri.amap.com/search?keyword=${encodeURIComponent(q)}&city=${CITIES[city].amap}&callnative=1`;
-  const f = (t, v) => v ? `<dt>${t}</dt><dd>${esc(v)}</dd>` : '';
+  const f = (t, v) => v ? `<dt>${t}</dt><dd>${money(v)}</dd>` : '';
   $('#body').innerHTML = `<button class="back" data-back>‹ Все места</button><h1>${esc(p.emoji || CATS[p.cat][1])} ${esc(p.name)}</h1><p class="zh" lang="zh-CN">${esc(p.zh)}</p>${p.mine ? '<span class="mine">Совет Claude, не из рилсов</span>' : ''}<div>${esc(p.about)}</div>
-  ${p.when ? `<p class="when">${esc(p.when)}</p>` : ''}${p.now?.length ? `<h2>Идёт в ваши даты</h2>${p.now.map(n => `<div class="now"><b>${esc(n.name)}</b><span>${esc(n.when)}</span>${n.note ? `<small>${esc(n.note)}</small>` : ''}</div>`).join('')}` : ''}
-  ${(p.chains || []).map(c => `<div class="chain"><b>${esc(c.name)}</b> <span lang="zh-CN">${esc(c.zh)}</span><small>${esc(c.about)}</small><div class="acts"><button class="btn" data-copy="${esc(c.zh)}">Скопировать</button><a class="btn" href="${esc(amap(c.zh))}" target="_blank" rel="noopener">Найти рядом</a></div></div>`).join('')}
+  ${p.when ? `<p class="when">${esc(p.when)}</p>` : ''}${p.now?.length ? `<h2>Идёт в ваши даты</h2>${p.now.map(n => `<div class="now"><b>${esc(n.name)}</b><span>${esc(n.when)}</span>${n.note ? `<small>${money(n.note)}</small>` : ''}</div>`).join('')}` : ''}
+  ${(p.chains || []).map(c => `<div class="chain"><b>${esc(c.name)}</b> <span lang="zh-CN">${esc(c.zh)}</span><small>${money(c.about)}</small><div class="acts"><button class="btn" data-copy="${esc(c.zh)}">Скопировать</button><a class="btn" href="${esc(amap(c.zh))}" target="_blank" rel="noopener">Найти рядом</a></div></div>`).join('')}
   ${p.address ? `<h2>Адрес</h2><div class="addr" lang="zh-CN">${esc(p.address)}</div>` : ''}
   <div class="acts">${p.address ? `<button class="btn main" data-copy="${esc(p.address)}">Скопировать адрес</button><a class="btn" href="${esc(amap(p.search || p.zh))}" target="_blank" rel="noopener">Открыть в Amap</a>` : ''}${p.trip ? `<a class="btn" href="${esc(p.trip)}" target="_blank" rel="noopener">Trip.com</a>` : ''}
   <button class="btn" data-mark="want" aria-pressed="${marks[id] === 'want'}">Хочу</button><button class="btn" data-mark="been" aria-pressed="${marks[id] === 'been'}">Были</button></div>
   ${p.cat === 'own' && localStorage.ownCode ? `<button class="btn" data-copy="${esc(localStorage.ownCode)}">Скопировать код отелей</button><br>` : ''}${p.approx ? '<small>Точка на карте примерная, маршрут строй в Amap.</small>' : ''}
   ${p.phrases?.length ? `<h2>Показать на экране</h2>${p.phrases.map((q, i) => `<button class="ph" data-ph="${i}"><b>${esc(q.label)}</b><span>${esc(q.ru)}</span></button>`).join('')}` : ''}
   ${p.metro || p.hours || p.price || p.buy ? '<h2>Как и когда</h2>' : ''}<dl>${f('Как доехать', p.metro)}${f('Часы', p.hours)}${f('Цена', p.price)}${f('Где купить', p.buy)}</dl>
-  ${p.tips?.length ? `<h2>Советы</h2><ul>${p.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+  ${p.tips?.length ? `<h2>Советы</h2><ul>${p.tips.map(t => `<li>${money(t)}</li>`).join('')}</ul>` : ''}
   ${p.check?.length ? `<div class="check"><b>Проверить заранее</b><ul>${p.check.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
   ${p.sources?.length ? `<h2>Откуда это</h2><div class="src">${p.sources.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join('<br>')}</div>` : ''}`;
   $('#body').scrollTop = 0;
@@ -89,6 +94,18 @@ addEventListener('keydown', e => { if (e.key === 'Escape') $('#show').hidden = t
   g.onclick = () => { if (moved) { moved = false; return; } const s = sh.className; size(s === '' ? 'mid' : s === 'mid' ? 'full' : ''); }; }
 const putMe = () => { if (me && map) (meMark ||= new ml.Marker({ color: '#2f74b5', scale: .8 }).setLngLat(me).addTo(map)).setLngLat(me); };
 let meMark;
+// Converter: type into any of the three fields, the other two follow.
+{ const F = { cny: $('#c-cny'), rub: $('#c-rub'), usd: $('#c-usd') }, K = { rub: $('#r-rub'), usd: $('#r-usd') }, num = e => parseFloat(e.value.replace(/\s/g, '').replace(',', '.')); let from = 'cny';
+  const out = n => String(Math.round(n * 100) / 100).replace('.', ',');
+  const calc = () => { const v = num(F[from]), y = from === 'cny' ? v : from === 'rub' ? v / rate.rub : v * rate.usd;
+    for (const k in F) if (k !== from) F[k].value = isNaN(y) ? '' : k === 'cny' ? out(y) : k === 'rub' ? out(Math.round(y * rate.rub)) : out(y / rate.usd); };
+  for (const k in F) { F[k].oninput = () => { from = k; calc(); }; F[k].onfocus = () => F[k].select(); }
+  const save = () => { try { localStorage.rate = JSON.stringify(rate); } catch {} calc(); if (open) card(open, false); };
+  for (const k in K) K[k].oninput = () => { const v = num(K[k]); if (v > 0) { rate[k] = v; save(); } };
+  const fill = () => { for (const k in K) K[k].value = out(rate[k]); }, close = () => { $('#conv').hidden = true; };
+  $('#money').onclick = () => { fill(); if (!F.cny.value) { from = 'cny'; F.cny.value = '100'; } calc(); $('#conv').hidden = false; F.cny.focus(); };
+  $('#convx').onclick = close; $('#conv').onclick = e => { if (e.target.id === 'conv') close(); }; $('#r-reset').onclick = () => { rate = { ...RATE }; fill(); save(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); }
 $('#locate').onclick = () => {
   if (!navigator.geolocation) return toast('Геолокация недоступна');
   toast('Ищу тебя…');
