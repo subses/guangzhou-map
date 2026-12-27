@@ -1,7 +1,7 @@
 import * as ml from './lib/maplibre-gl.mjs';
 import { layers, namedFlavor } from './lib/basemaps.js';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const CATS = { own: ['Наши отели', '🏨'], shop: ['Покупки', '🛍️'], food: ['Еда', '🍜'], museum: ['Музеи', '🏛️'], view: ['Виды', '🌆'], spa: ['Спа и отдых', '♨️'], event: ['События', '🎉'] };
+const CATS = { own: ['Наши отели', '🏨'], shop: ['Покупки', '🛍️'], food: ['Еда', '🍜'], museum: ['Музеи', '🏛️'], view: ['Виды', '🌆'], spa: ['Спа и отдых', '♨️'], event: ['События', '🎉'], tips: ['Перед поездкой', '🧳'] };
 const CITIES = {
   gz: { name: 'Гуанчжоу', pack: 'guangzhou2.pack', bytes: 16316208, amap: 440100, center: [113.29, 23.15], zoom: 10, box: [113.05, 22.88, 113.6, 23.42] },
   ys: { name: 'Яншо', pack: 'yangshuo.pack', bytes: 10897110, amap: 450300, center: [110.45, 24.81], zoom: 9.7, box: [110, 24.6, 110.65, 25.85] },
