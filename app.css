@@ -69,7 +69,7 @@ ul{margin:0;padding-left:20px}li{margin:6px 0}.check{background:#fbeccb;border-r
 #day button,#day select{min-height:40px;min-width:40px;border:0;border-radius:11px;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:15px}#day button[data-day=on]{padding:0 12px}#day select{appearance:none;-webkit-appearance:none;background:var(--ink);color:#fff;padding:0 12px;text-align:center;text-align-last:center}#day select option{background:#fff;color:#000}
 @media(min-width:800px){#day{left:412px}}
 #dates{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}#dates:empty{display:none}#dates button{flex:none;min-height:44px;padding:0 14px;border-radius:14px;background:var(--bg);font-weight:600}#dates [aria-pressed=true]{background:var(--ink);color:#fff}
-#s-add{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}#s-add button{min-height:56px;border-radius:12px;background:var(--bg);font-size:12px;font-weight:600}#s-add i{display:block;font-style:normal;font-size:20px;line-height:1.3}
+#s-add,#talkt{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}#s-add button,#talkt button{min-height:56px;border-radius:12px;background:var(--bg);font-size:12px;font-weight:600}#s-add i,#talkt i{display:block;font-style:normal;font-size:20px;line-height:1.3}
 #s-sum{margin-top:10px}.sp{display:flex;gap:6px}.sp button{min-height:40px;padding:0 14px;border-radius:12px;font-weight:600;font-size:14px}.sp [aria-pressed=true]{background:var(--bg)}
 .pie{display:flex;align-items:center;gap:14px;margin-top:4px}.ring{position:relative;flex:none;width:128px}.ring svg{display:block;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:11}.ring p{position:absolute;inset:0;margin:0;display:grid;place-content:center;text-align:center;line-height:1.25;font-size:14px}
 .pie ul{flex:1;min-width:0;list-style:none;margin:0;padding:0;font-size:14px}.pie li{display:flex;align-items:center;gap:8px;min-height:26px}.pie li i{width:10px;height:10px;border-radius:3px;flex:none}.pie li b{margin-left:auto;white-space:nowrap}
@@ -78,3 +78,4 @@ ul{margin:0;padding-left:20px}li{margin:6px 0}.check{background:#fbeccb;border-r
 .btn.sos{background:#b3261e;color:#fff}
 #showzh:has(ruby){line-height:1.95}#showzh ruby{ruby-align:center;margin:0 .07em}#showzh rt{font-size:.48em;font-weight:500;color:var(--go);line-height:1.2;user-select:none;-webkit-user-select:none}
 #showw{margin:14px 0 auto;padding-top:12px;border-top:1px solid #e5e5e5;color:#666;font-size:14px;line-height:1.7}#showw span{white-space:nowrap}#showw b{font-weight:600;color:var(--go);font-size:16px}
+#talkt{margin:10px 0 4px}#talkt [aria-pressed=true]{background:var(--ink);color:#fff}
