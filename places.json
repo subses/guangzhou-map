@@ -2154,16 +2154,24 @@
         }
       ],
       "tips": [
-        "Рядом музей современного искусства MOCAPE, удобно за один день."
+        "Рядом музей современного искусства MOCAPE, удобно за один день.",
+        "Отсюда видно световое шоу на небоскрёбах: обычно пятница, суббота и воскресенье в 19:00, 20:00 и 21:00, около 15 минут. На горе бронь не нужна, на площади внизу нужна."
       ],
       "sources": [
         {
           "t": "Карта OpenStreetMap",
           "u": "https://www.openstreetmap.org/#map=16/22.5566/114.0532"
+        },
+        {
+          "t": "Световое шоу",
+          "u": "https://zhuanlan.zhihu.com/p/2119316613547807955"
         }
       ],
       "lng": 114.0532,
       "lat": 22.5566,
+      "check": [
+        "Будет ли световое шоу в ваш вечер"
+      ],
       "trip": "https://www.trip.com/travel-guide/attraction/shenzhen/lianhua-hill-park-83245/"
     },
     {
@@ -2427,12 +2435,17 @@
         }
       ],
       "tips": [
-        "Лучшее время: закат и первый час темноты."
+        "Лучшее время: закат и первый час темноты.",
+        "Здесь еду привозит дрон. Закажи в Meituan к ячейке в парке (美团无人机空投柜), и он опустит заказ прямо в неё. Работает примерно до 20:00."
       ],
       "sources": [
         {
           "t": "Карта OpenStreetMap",
           "u": "https://www.openstreetmap.org/#map=16/22.5137/113.9442"
+        },
+        {
+          "t": "Дроны в парке",
+          "u": "https://www.sina.cn/weibo/detail/5345869865419215.html"
         }
       ],
       "lng": 113.9442,
@@ -3533,6 +3546,265 @@
           "u": "https://airport.kr/ap_en/1416/subview.do"
         }
       ]
+    },
+    {
+      "id": "sz-dino",
+      "emoji": "🦕",
+      "cat": "museum",
+      "city": "sz",
+      "name": "Музей с динозаврами",
+      "zh": "深圳自然博物馆",
+      "lng": 114.3588,
+      "lat": 22.6955,
+      "about": "Новый музей естественной истории, открылся 28 июля 2026. Огромные скелеты динозавров, находки из Гуандуна, всего восемь залов.",
+      "address": "深圳市坪山区文祥路6号",
+      "search": "深圳自然博物馆",
+      "mine": true,
+      "metro": "沙壆 (Shabo), линия 16, выход C или D, дальше 700 метров пешком",
+      "hours": "Вторник–воскресенье 9:30–18:00, вход до 17:30. Понедельник закрыт",
+      "price": "80 ¥, один билет на все залы",
+      "buy": "Заранее на Trip.com или в мини-программе музея в WeChat. Вход по брони на имя.",
+      "phrases": [
+        {
+          "label": "Вход по паспорту",
+          "zh": "你好，我们用护照预约了，请问从哪里进？",
+          "ru": "Мы бронировали по паспорту, где вход?"
+        },
+        {
+          "label": "Купить билеты",
+          "zh": "你好，两张票，谢谢。",
+          "ru": "Здравствуйте, два билета, спасибо."
+        },
+        {
+          "label": "Попросить сфотографировать",
+          "zh": "你好，可以帮我们拍张照吗？",
+          "ru": "Здравствуйте, можете нас сфотографировать?"
+        }
+      ],
+      "tips": [
+        "11 января понедельник, музей закрыт.",
+        "Это восток города, от центра ехать долго: закладывай полдня.",
+        "В будни спокойнее, чем в выходные."
+      ],
+      "check": [
+        "Подходит ли бронь на паспорт",
+        "Не изменились ли часы"
+      ],
+      "sources": [
+        {
+          "t": "Билеты и залы, Shenzhen News",
+          "u": "https://www.sznews.com/news/content/2026-07/27/content_32133452.htm"
+        },
+        {
+          "t": "Как попасть, гид Bendibao",
+          "u": "https://m.bendibao.com/show1008865.html"
+        },
+        {
+          "t": "Сайт музея",
+          "u": "https://sznhmuseum.org.cn/"
+        }
+      ],
+      "trip": "https://www.trip.com/travel-guide/attraction/shenzhen/shenzhen-natural-history-museum-140784214/"
+    },
+    {
+      "id": "sz-science",
+      "emoji": "🚀",
+      "cat": "museum",
+      "city": "sz",
+      "name": "Музей науки и технологий",
+      "zh": "深圳科学技术馆",
+      "lng": 113.9386,
+      "lat": 22.7751,
+      "about": "Здание похоже на космический корабль. Внутри большие залы про технику и науку, многое можно трогать.",
+      "address": "深圳市光明区深圳科学技术馆",
+      "search": "深圳科学技术馆",
+      "mine": true,
+      "metro": "光明 (Guangming), линия 6, выход C или D, дальше по крытому мосту",
+      "hours": "Вторник–пятница 10:00–17:00, выходные 9:30–18:00. Понедельник закрыт",
+      "price": "50 ¥, постоянные залы",
+      "buy": "Мини-программа музея в WeChat, Ctrip или Meituan. Билеты появляются за 6 дней в 20:00.",
+      "phrases": [
+        {
+          "label": "Вход по паспорту",
+          "zh": "你好，我们用护照预约了，请问从哪里进？",
+          "ru": "Мы бронировали по паспорту, где вход?"
+        },
+        {
+          "label": "Купить билеты",
+          "zh": "你好，两张票，谢谢。",
+          "ru": "Здравствуйте, два билета, спасибо."
+        },
+        {
+          "label": "Попросить сфотографировать",
+          "zh": "你好，可以帮我们拍张照吗？",
+          "ru": "Здравствуйте, можете нас сфотографировать?"
+        }
+      ],
+      "tips": [
+        "Это северо-запад, далеко от музея с динозаврами. В один день оба не успеть.",
+        "11 января понедельник, закрыто."
+      ],
+      "check": [
+        "Продают ли билет по паспорту: точного ответа не нашёл",
+        "Часы в выходные: источники расходятся"
+      ],
+      "sources": [
+        {
+          "t": "Билеты и часы, гид Bendibao",
+          "u": "http://sz.bendibao.com/news/2025417/987061.htm"
+        }
+      ],
+      "trip": "https://www.trip.com/global-search/searchlist/search?keyword=%E6%B7%B1%E5%9C%B3%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E9%A6%86"
+    },
+    {
+      "id": "sz-robots",
+      "emoji": "🤖",
+      "cat": "museum",
+      "city": "sz",
+      "name": "Магазин и театр роботов",
+      "zh": "未来时代机器人6S店",
+      "lng": 114.0542,
+      "lat": 22.6066,
+      "about": "Человекоподобные роботы и робособаки: посмотреть, потрогать, купить. На четвёртом этаже театр, где они танцуют.",
+      "address": "深圳市龙岗区坂田街道雅星路星河WORLD",
+      "search": "未来时代机器人6S店",
+      "mine": true,
+      "metro": "雅宝 (Yabao), линия 10, выход B, несколько минут пешком",
+      "hours": "Открывается в 10:00, закрывается в 18:30 или позже",
+      "price": "Вход около 49 ¥, билет с шоу дороже",
+      "buy": "На месте или в WeChat, искать 未来时代机器人6S店",
+      "phrases": [
+        {
+          "label": "Купить билеты",
+          "zh": "你好，两张票，谢谢。",
+          "ru": "Здравствуйте, два билета, спасибо."
+        },
+        {
+          "label": "Когда шоу",
+          "zh": "请问今天机器人表演几点开始？",
+          "ru": "Во сколько сегодня шоу роботов?"
+        },
+        {
+          "label": "Попросить сфотографировать",
+          "zh": "你好，可以帮我们拍张照吗？",
+          "ru": "Здравствуйте, можете нас сфотографировать?"
+        }
+      ],
+      "tips": [
+        "По отзывам, шоу обычно в выходные в 11:00 и 15:00.",
+        "По улице вокруг можно гулять бесплатно."
+      ],
+      "check": [
+        "Время шоу и цену билета с шоу: в источниках они разные"
+      ],
+      "sources": [
+        {
+          "t": "Рассказ посетителя",
+          "u": "https://post.smzdm.com/p/aqrzk9d2/"
+        },
+        {
+          "t": "Открытие, сайт города",
+          "u": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tpxw/content/post_12300365.html"
+        },
+        {
+          "t": "Гид на английском",
+          "u": "http://www.startinchina.com/shenzhen/robot-6s-store-shenzhen/"
+        }
+      ]
+    },
+    {
+      "id": "sz-design",
+      "emoji": "🎨",
+      "cat": "museum",
+      "city": "sz",
+      "name": "Музей дизайна у залива",
+      "zh": "深圳设计博物馆",
+      "lng": 113.9403,
+      "lat": 22.5149,
+      "about": "Здания как огромные гладкие камни у воды. Музей открылся 18 декабря 2026, сейчас там пять выставок: дизайн, керамика, ремёсла Гуандуна.",
+      "address": "深圳市南山区粤海街道科苑南路2516号深圳湾文化广场",
+      "search": "深圳设计博物馆",
+      "mine": true,
+      "metro": "人才公园 (Talent Park), линия 13, выход B1",
+      "hours": "Вторник–воскресенье 10:00–18:00, вход до 17:00. Понедельник закрыт",
+      "price": "128 ¥, общий билет на пять выставок",
+      "phrases": [
+        {
+          "label": "Купить билеты",
+          "zh": "你好，两张票，谢谢。",
+          "ru": "Здравствуйте, два билета, спасибо."
+        },
+        {
+          "label": "Попросить сфотографировать",
+          "zh": "你好，可以帮我们拍张照吗？",
+          "ru": "Здравствуйте, можете нас сфотографировать?"
+        }
+      ],
+      "tips": [
+        "Рядом набережная залива и парк Talent Park: оставь их на закат.",
+        "11 января понедельник, закрыто."
+      ],
+      "check": [
+        "Идут ли все выставки в январе",
+        "Где купить билет с паспортом"
+      ],
+      "sources": [
+        {
+          "t": "Билеты и часы, HK01",
+          "u": "https://www.hk01.com/%E8%97%9D%E6%96%87/60425075/"
+        },
+        {
+          "t": "Открытие, China News",
+          "u": "https://www.chinanews.com.cn/cul/2026/12-19/10751602.shtml"
+        }
+      ]
+    },
+    {
+      "id": "sz-wheel",
+      "emoji": "🎡",
+      "cat": "view",
+      "city": "sz",
+      "name": "Колесо обозрения OH Bay",
+      "zh": "湾区之光摩天轮",
+      "lng": 113.883,
+      "lat": 22.5443,
+      "about": "Большое колесо у моря, круг около 30 минут. Вокруг парк, магазины и кафе.",
+      "address": "深圳市宝安区新安街道滨海文化公园欢乐港湾",
+      "search": "湾区之光摩天轮",
+      "mine": true,
+      "metro": "临海 (Linhai), линия 5",
+      "hours": "Обычно 10:30–22:00, во вторник с 17:00. В выходные чуть дольше",
+      "price": "Примерно 150 ¥",
+      "buy": "На месте или заранее онлайн, искать 湾区之光摩天轮",
+      "phrases": [
+        {
+          "label": "Купить билеты",
+          "zh": "你好，两张票，谢谢。",
+          "ru": "Здравствуйте, два билета, спасибо."
+        },
+        {
+          "label": "Попросить сфотографировать",
+          "zh": "你好，可以帮我们拍张照吗？",
+          "ru": "Здравствуйте, можете нас сфотографировать?"
+        }
+      ],
+      "tips": [
+        "Лучше на закате или когда стемнеет."
+      ],
+      "check": [
+        "Цену и часы: в источниках они разные"
+      ],
+      "sources": [
+        {
+          "t": "Отзывы на Trip.com",
+          "u": "https://hk.trip.com/moments/poi-bay-glory-ferris-wheel-112647075/"
+        },
+        {
+          "t": "Цены, гид Bendibao",
+          "u": "https://m.bendibao.com/show977707.html"
+        }
+      ],
+      "trip": "https://www.trip.com/global-search/searchlist/search?keyword=%E6%B9%BE%E5%8C%BA%E4%B9%8B%E5%85%89%E6%91%A9%E5%A4%A9%E8%BD%AE"
     }
   ],
   "stations": {
@@ -3632,5 +3904,6 @@
         "Такси по табличкам 出租车."
       ]
     }
-  }
+  },
+  "sealed": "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"
 }

@@ -28,7 +28,17 @@ const readOwn = t => JSON.parse(t).filter(h => CITIES[h.city]).map((h, i) => ({ 
   phrases: [{ label: 'Таксисту', zh: `请送我们去${h.zh}，地址：${h.address}。`, ru: 'Отвезите нас, пожалуйста, в наш отель.' }, { label: 'Заселиться', zh: '你好，我们有预订，这是我们的护照。', ru: 'Здравствуйте, у нас бронь, вот наши паспорта.' }, { label: 'Оставить чемоданы', zh: '你好，可以把行李寄存在这里吗？', ru: 'Можно оставить здесь багаж?' }] }));
 const readTrips = t => JSON.parse(t).filter(x => x.trip && CITIES[x.a] && CITIES[x.b]);
 try { own = readOwn(localStorage.own || '[]'); trips = readTrips(localStorage.own || '[]'); } catch {}
+// Short code: hotels and trips lie encrypted in places.json, so a changed train reaches the phones by itself.
+let sealed = ''; const norm = t => (String(t).match(/\d+/g) || []).join('').replace(/^0+/, '');
+async function unseal(pass) {
+  const b = Uint8Array.from(atob(sealed), x => x.charCodeAt(0)), k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b.slice(0, 16), iterations: 600000 }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const j = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, key, b.slice(28))), o = readOwn(j); if (!o.length) throw Error('empty');
+  own = o; trips = readTrips(j); localStorage.own = j; localStorage.pass = pass; localStorage.seal = sealed; localStorage.removeItem('ownCode');
+}
+async function syncOwn() { if (!localStorage.pass || !sealed || localStorage.seal === sealed) return; try { await unseal(localStorage.pass); } catch (e) { console.error(e); } }
 async function addOwn(t) {
+  if (String(t).length < 60) { try { await unseal(norm(t)); toast('Готово, отели и поезда на карте'); return true; } catch (e) { console.error(e); toast('Число не подошло, попробуй ещё раз'); return false; } }
   try { const code = String(t).trim().split('#own=').pop(), z = code[0] === '~', b = Uint8Array.from(atob(code.slice(z).replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0));
     const j = await new Response(z ? new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw')) : b).text();
     own = readOwn(j); if (!own.length) throw Error('empty'); trips = readTrips(j); localStorage.own = j; localStorage.ownCode = code; toast('Отели добавлены в этот телефон'); return true; }
@@ -43,7 +53,7 @@ function list() {
   const used = Object.keys(CATS).filter(c => places.some(p => here(p) && p.cat === c));
   const ps = places.filter(p => here(p) && (!cat || p.cat === cat)).sort((a, b) => (b.cat === 'own') - (a.cat === 'own') || (dist(a) ?? 0) - (dist(b) ?? 0));
   $('#body').innerHTML = `<div class="chips"><button data-cat="" aria-pressed="${!cat}">Все</button>${used.map(c => `<button data-cat="${c}" aria-pressed="${cat === c}">${CATS[c][1]} ${CATS[c][0]}</button>`).join('')}</div>` +
-    ps.map(p => `<button class="row" data-id="${esc(p.id)}" style="--c:var(--${p.cat})"><span class="dot">${esc(p.emoji || CATS[p.cat][1])}</span><span><b>${esc(p.name)}</b><small>${marks[p.id] === 'been' ? 'Были' : marks[p.id] === 'want' ? 'Хочу' : esc(p.when || p.zh)}${p.mine ? ' · совет Claude' : ''}</small></span><em>${km(dist(p))}</em></button>`).join('') + (own.length ? '' : '<button class="btn" data-own>Добавить наши отели</button>');
+    ps.map(p => `<button class="row" data-id="${esc(p.id)}" style="--c:var(--${p.cat})"><span class="dot">${esc(p.emoji || CATS[p.cat][1])}</span><span><b>${esc(p.name)}</b><small>${marks[p.id] === 'been' ? 'Были' : marks[p.id] === 'want' ? 'Хочу' : esc(p.when || p.zh)}${p.mine ? ' · совет Claude' : ''}</small></span><em>${km(dist(p))}</em></button>`).join('') + (localStorage.pass ? '' : '<button class="btn" data-own>Наш маршрут и отели</button>');
 }
 const amap = (q, c = city) => `https://uri.amap.com/search?keyword=${encodeURIComponent(q)}&city=${CITIES[c].amap}&callnative=1`;
 // A ready question for DeepSeek: the app stays small, the details come from there.
@@ -89,7 +99,7 @@ function names() {
 function paint() { for (const id in pins) { pins[id].firstChild.classList.toggle('on', id === open); const p = places.find(x => x.id === id); pins[id].hidden = !!(!mode && cat && p?.cat !== cat); } names(); }
 $('#body').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, p = places.find(x => x.id === open);
-  if ('own' in d) { const t = prompt('Вставь код с отелями'); if (t) addOwn(t).then(ok => ok && (mode ? setMode(true) : setPlaces({ places }))); } else if ('cat' in d) { cat = d.cat; list(); } else if (d.id) card(d.id); else if ('back' in d) { size(mode ? 'mid' : ''); list(); } else if (d.trip) pickTrip(+d.trip); else if (d.way) setWay(d.way, +d.i); else if (d.go) goPoint(d.go); else if (d.say) say(d.say, d.ru); else if (d.copy) copy(d.copy);
+  if ('own' in d) { const t = prompt('Введите число даты вашего маршрута'); if (t) addOwn(t).then(ok => ok && (mode ? setMode(true) : setPlaces({ places }))); } else if ('cat' in d) { cat = d.cat; list(); } else if (d.id) card(d.id); else if ('back' in d) { size(mode ? 'mid' : ''); list(); } else if (d.trip) pickTrip(+d.trip); else if (d.way) setWay(d.way, +d.i); else if (d.go) goPoint(d.go); else if (d.say) say(d.say, d.ru); else if (d.copy) copy(d.copy);
   else if (d.mark) { marks[open] = marks[open] === d.mark ? undefined : d.mark; try { localStorage.marks = JSON.stringify(marks); } catch {} b.parentNode.querySelectorAll('[data-mark]').forEach(x => x.setAttribute('aria-pressed', marks[open] === x.dataset.mark)); }
   else if (d.ph) { const q = p.phrases[d.ph]; say(q.zh, q.ru); }
 };
@@ -161,7 +171,7 @@ function setMode(on) {
 }
 $('#trip').onclick = () => setMode(!mode);
 function tripView() {
-  const t = trips[ti]; if (!t) { $('#body').innerHTML = '<h1>🚕 Поездка</h1><p>Здесь будут переезды: отель, вокзал, поезд и дорога по шагам. Они лежат в личном коде вместе с отелями.</p><button class="btn main" data-own>Вставить код</button>'; return; }
+  const t = trips[ti]; if (!t) { $('#body').innerHTML = '<h1>🚕 Поездка</h1><p>Здесь будут переезды: отель, вокзал, поезд и дорога по шагам. Введите число даты вашего маршрута, и они появятся.</p><button class="btn main" data-own>Ввести число</button>'; return; }
   const A = stations[t.st[0]] || {}, B = stations[t.st[1]] || {}, hA = places.find(p => p.id === 'own-' + t.h[0]) || {}, hB = places.find(p => p.id === 'own-' + t.h[1]) || {}, o = way(t, 'out'), n = way(t, 'to');
   const leave = five(mins(t.dep) - t.buf - o.m, Math.floor), there = five(leave + o.m), home = five(mins(t.arr) + n.m);
   const ul = a => `<ul>${(a || []).map(x => `<li>${money(x)}</li>`).join('')}</ul>`, sayb = (l, zh, ru) => `<button class="btn" data-say="${esc(zh)}" data-ru="${esc(ru)}">${l}</button>`;
@@ -221,10 +231,10 @@ function makeMap(at) {
     style: { version: 8, sources: { gz: { type: 'vector', tiles: [`pack://${city}/{z}/{x}/{y}`], minzoom: 0, maxzoom: 14, attribution: '© OpenStreetMap, Protomaps' }, leg: { type: 'geojson', data: legData() } }, layers: [...ls, { id: 'leg', type: 'line', source: 'leg', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#c2452d', 'line-width': 4, 'line-dasharray': [.2, 2] } }] } });
   map.touchZoomRotate.disableRotation(); map.on('zoomend', names); map.on('error', e => console.error(e.error?.message || e)); self.__map = map;
 }
-const j = await (await fetch('places.json')).json(); tabs(); setPlaces(j);
+const j = await (await fetch('places.json')).json(); sealed = j.sealed || ''; await syncOwn(); tabs(); setPlaces(j);
 let swOk = false;
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.onmessage = e => { if (e.data?.places) { setPlaces(e.data.places); toast('Места обновлены'); } };
+  navigator.serviceWorker.onmessage = async e => { if (e.data?.places) { sealed = e.data.places.sealed || sealed; await syncOwn(); if (mode && trips.length) ti = Math.min(ti, trips.length - 1); setPlaces(e.data.places); toast('Места обновлены'); } };
   try { await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready; swOk = true; } catch (e) { console.error(e); }
 }
 try { await setCity(city); if (!map) throw Error('no map'); for (const c in CITIES) if (c !== city) await loadPack(c, true); if ('caches' in self) (await caches.open('pack-1')).delete('guangzhou.pack'); navigator.storage?.persist?.(); if (swOk) { status('Готово, работает без интернета'); setTimeout(() => status(''), 5000); } else status('Офлайн не сохранился. Закрой и открой ещё раз с интернетом'); }
