@@ -9,14 +9,29 @@
 <body>
 <div id="map" aria-label="Карта"></div>
 <div id="city" role="group" aria-label="Город"></div>
+<div id="day" role="group" aria-label="Число"></div>
 <div id="status" role="status"></div>
 <button id="locate" aria-label="Где я"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
 <button id="money" aria-label="Конвертер валют">¥→₽</button>
 <button id="trip" aria-label="Режим поездки: вокзалы и отели" aria-pressed="false">🚕🏨</button>
+<button id="gpt" aria-label="Голосовой переводчик: текст для ChatGPT">GPT</button>
+<button id="talk" aria-label="Быстрые фразы">💬</button>
 <main id="sheet"><button id="grip" aria-label="Развернуть или свернуть"><i></i></button><div id="body"></div></main>
-<div id="show" role="dialog" aria-modal="true" aria-label="Показать на экране" hidden><button id="showx">Закрыть</button><p id="showzh" lang="zh-CN"></p><p id="showru"></p><button id="showc">Скопировать</button></div>
-<div id="conv" role="dialog" aria-modal="true" aria-label="Конвертер валют" hidden><div class="box"><header><b>Конвертер</b><button id="convx">Закрыть</button></header>
-<label><span>Юани, ¥</span><input id="c-cny" inputmode="decimal" autocomplete="off"></label><label><span>Рубли, ₽</span><input id="c-rub" inputmode="decimal" autocomplete="off"></label><label><span>Доллары, $</span><input id="c-usd" inputmode="decimal" autocomplete="off"></label>
+<div id="show" role="dialog" aria-modal="true" aria-label="Показать на экране" hidden><button id="showx">Закрыть</button><p id="showzh" lang="zh-CN"></p><p id="showru"></p><p id="showw" aria-label="Дословно, по иероглифам"></p><button id="showc">Скопировать</button></div>
+<div id="conv" role="dialog" aria-modal="true" aria-label="Конвертер валют" hidden><div class="box"><header><b>Валюта и траты</b><button id="convx">Закрыть</button></header>
+<label><span>Юани, ¥</span><input id="c-cny" placeholder="0" inputmode="decimal" autocomplete="off"></label><label><span>Рубли, ₽</span><input id="c-rub" inputmode="decimal" autocomplete="off"></label><label><span>Доллары, $</span><input id="c-usd" inputmode="decimal" autocomplete="off"></label>
+<div id="s-add" role="group" aria-label="Записать в траты"></div><div id="s-sum"></div><details id="s-all"><summary>Все записи</summary><div id="s-list"></div></details>
 <details><summary>Поменять курс</summary><label><span>1 ¥ в рублях</span><input id="r-rub" inputmode="decimal" autocomplete="off"></label><label><span>1 $ в юанях</span><input id="r-usd" inputmode="decimal" autocomplete="off"></label><button id="r-reset" class="btn">Вернуть курс от 25 декабря</button></details><small>Примерно: карта или обменник возьмут чуть больше.</small></div></div>
+<div id="gptbox" role="dialog" aria-modal="true" aria-label="Переводчик" hidden><div class="box"><header><b>Переводчик</b><button id="gptx">Закрыть</button></header>
+<h2>🎙️ Голосом</h2><p>Отправь в ChatGPT и включи голосовой режим.</p><div class="ask" id="gptt" tabindex="0">Ты мой голосовой переводчик в Китае. Только переводи.
+
+Слышишь русский: сразу скажи это по-китайски, на путунхуа, просто и вежливо.
+Слышишь китайский, в том числе кантонский: сразу скажи это по-русски.
+
+Вопросы тоже переводи, сам на них не отвечай. Ничего не объясняй и не добавляй от себя. Цены, числа, адреса и названия передавай точно. Если не расслышал, попроси повторить на языке того, кто говорил.
+
+Работай так весь разговор, пока я не скажу «стоп перевод». Сейчас ответь только: «Готов».</div><button id="gptc" class="btn main">Скопировать</button>
+<h2>⌨️ Текстом</h2><p>Вставь в ChatGPT или DeepSeek и допиши свой текст.</p><div class="ask" id="gpts">Переведи на китайский, просто и вежливо. Дай только перевод: </div><button id="gptd" class="btn main">Скопировать</button></div></div>
+<div id="talkbox" role="dialog" aria-modal="true" aria-label="Быстрые фразы" hidden><div class="box"><header><b>Быстрые фразы</b><button id="talkx">Закрыть</button></header><div id="talkl"></div></div></div>
 <div id="toast" role="status"></div>
 <script type="module" src="app.js"></script></body></html>
